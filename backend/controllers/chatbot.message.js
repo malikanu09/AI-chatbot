@@ -3,105 +3,87 @@ import User from "../models/user.model.js";
 export const Message = async (req, res) => {
     try {
         const { text } = req.body;
+        if (!text?.trim()) return res.status(400).json({ error: "Kuch toh likho!" });
 
-        if (!text?.trim()) {
-            return res.status(400).json({ error: "Kuch toh likho!" });
-        }
+        await User.create({ sender: "user", text });
 
-        // 1. User ka message DB mein save karo
-        const user = await User.create({ sender: "user", text });
-
-        // 2. Ek hi jagah saare Questions aur Answers
         const botResponses = {
-            // HR & Background
-            "tell me about yourself": "I am an AI Interview Assistant built by a passionate developer to help students crack tech interviews.",
-            "how do you handle pressure": "I stay calm, prioritize tasks using a To-Do list, and focus on one problem at a time.",
-            "greatest achievement": "Successfully building this full-stack chatbot and connecting it with MongoDB!",
+            // --- HR & PERSONAL (1-15) ---
+            "hi": "Hi! I'm Botspoof. Ready to prep for your MERN/DSA interview?",
+            "hello": "Hello! Let's start your interview practice. What topic should we pick?",
+            "tell me about yourself": "I am an AI Assistant created by Anu, designed to help candidates ace technical interviews.",
+            "strengths": "My strengths are quick problem-solving, consistency, and a deep understanding of full-stack development.",
+            "weaknesses": "I sometimes focus too much on minor details, but I'm working on better time management.",
+            "hire you": "I have hands-on MERN experience, a university silver medal in sports, and I'm a consistent topper.",
+            "5 years": "In 5 years, I see myself as a Lead Full-Stack Developer building scalable products.",
+            "stress": "I handle stress by breaking big problems into small, manageable tasks and staying organized.",
+            "teamwork": "I enjoy collaborating. Teamwork brings diverse ideas that lead to better solutions.",
+            "disagreement": "I prefer data-driven discussions and listening to others to find a middle ground.",
+            "achievement": "Successfully building this MERN chatbot and winning a silver medal in Shot Put (UTU).",
+            "leadership": "To me, leadership is about guiding others while being open to learning from the team.",
+            "salary": "I am looking for a package between 10-30 LPA, depending on the role and growth opportunities.",
+            "why software": "I love the logic behind solving real-world problems through code.",
+            "hobbies": "Apart from coding, I enjoy sports and staying active, which keeps my mind sharp.",
 
-            // Data Structures (DSA)
-            "what is a data structure": "It's a way of organizing and storing data so it can be used efficiently. Like Arrays, Linked Lists, or Trees.",
-            "array vs linked list": "Arrays have fixed size and fast access. Linked Lists have dynamic size but slower access as you have to traverse nodes.",
-            "what is time complexity": "It's the amount of time an algorithm takes to run based on the input size, usually measured in Big O notation.",
-            "stack vs queue": "Stack is LIFO (Last In First Out) like a pile of plates. Queue is FIFO (First In First Out) like a movie ticket line.",
+            // --- DSA (16-35) ---
+            "data structure": "It's a way to organize and store data efficiently, like Arrays, Trees, or Graphs.",
+            "array": "An array stores similar data types in contiguous memory locations. Fast access, fixed size.",
+            "linked list": "A linear data structure where elements are nodes connected by pointers. Dynamic size.",
+            "stack": "Stack is LIFO (Last In First Out). Think of a pile of plates.",
+            "queue": "Queue is FIFO (First In First Out). Think of a line at a ticket counter.",
+            "time complexity": "It's the amount of time an algorithm takes to run relative to input size (Big O).",
+            "space complexity": "It refers to the total memory space required by an algorithm to execute.",
+            "recursion": "A process where a function calls itself to solve smaller sub-problems.",
+            "binary search": "An O(log n) search algorithm that works by dividing a sorted array in half.",
+            "linear search": "An O(n) search that checks every element one by one.",
+            "bubble sort": "A simple sorting algorithm that swaps adjacent elements if they are in the wrong order.",
+            "tree": "A hierarchical structure with a root and child nodes. Very useful for search operations.",
+            "graph": "A collection of nodes (vertices) and edges that connect them.",
+            "hashing": "Using a hash function to map data to a fixed-size value for fast retrieval.",
+            "pointer": "A variable that stores the memory address of another variable.",
+            "dynamic programming": "Solving complex problems by breaking them into overlapping sub-problems (DP).",
+            "bst": "In a Binary Search Tree, left is smaller and right is larger than the parent node.",
+            "heap": "A special tree-based structure used in priority queues (Max-heap or Min-heap).",
+            "bfs": "Breadth-First Search visits neighbors first before going deeper into a graph.",
+            "dfs": "Depth-First Search goes deep into a branch before backtracking.",
 
-            // Web Dev & MERN
-            "virtual dom": "A lightweight copy of the real DOM. React updates it first, compares it, and then only changes the necessary parts of the real UI.",
-            "mern stack": "MERN stands for MongoDB, Express, React, and Node.js. It's a full-stack JavaScript framework.",
-            "rest api": "It's an architectural style for providing standards between computer systems on the web, making it easier for systems to communicate.",
-            // HR & Personal (1-10)
-    "tell me about yourself": "I am Anu's AI Assistant, trained to help with tech interview preparation.",
-    "what are your strengths": "My strengths include quick learning, problem-solving, and a strong grip on the MERN stack.",
-    "what are your weaknesses": "Sometimes I focus too much on details, but I am learning to manage my time better with the Pomodoro technique.",
-    "why should we hire you": "I have hands-on experience with MERN, a silver medal in sports (focus), and I am a college topper (consistency).",
-    "where do you see yourself in 5 years": "I see myself as a Senior Full-Stack Developer, leading impactful projects and mentoring juniors.",
-    "how do you handle stress": "I stay calm, break the problem into smaller tasks, and take short breaks to regain focus.",
-    "why software engineering": "I love the thrill of solving real-world problems using logic and code.",
-    "teamwork or individual": "I enjoy both, but I believe teamwork brings diverse perspectives that lead to better solutions.",
-    "handle disagreement with teammate": "I prefer a data-driven discussion and listening to their technical perspective to find a middle ground.",
-    "greatest achievement": "Being a university silver medalist and a college topper in B.Tech CSE.",
-
-    // Data Structures (11-30)
-    "what is a data structure": "A way of organizing and storing data efficiently, like Arrays, Stacks, or Queues.",
-    "what is an array": "A collection of similar data types stored in contiguous memory locations.",
-    "linked list vs array": "Arrays have fast access but fixed size. Linked Lists have dynamic size but slower access.",
-    "what is a stack": "A LIFO (Last In First Out) data structure, like a pile of books.",
-    "what is a queue": "A FIFO (First In First Out) data structure, like people waiting in a line.",
-    "what is time complexity": "A measure of the time an algorithm takes to run relative to the input size (Big O notation).",
-    "what is space complexity": "The total memory space required by an algorithm to complete its execution.",
-    "what is recursion": "A process where a function calls itself to solve smaller instances of the same problem.",
-    "binary search": "An efficient O(log n) search algorithm that works on sorted arrays by dividing the search interval in half.",
-    "linear search": "A simple O(n) search that checks every element until the target is found.",
-    "bubble sort": "A simple sorting algorithm that repeatedly steps through the list and swaps adjacent elements.",
-    "what is a tree": "A hierarchical data structure with a root node and child nodes.",
-    "what is a graph": "A collection of nodes (vertices) and edges that connect them.",
-    "hashing": "A technique to uniquely identify objects and store them for fast retrieval using a hash function.",
-    "what is a pointer": "A variable that stores the memory address of another variable.",
-    "what is dynamic programming": "An optimization technique that solves complex problems by breaking them into overlapping subproblems.",
-    "binary tree vs bst": "A Binary Search Tree (BST) is a binary tree where the left child is smaller and the right child is larger than the parent.",
-    "what is a heap": "A special tree-based data structure that satisfies the heap property (max-heap or min-heap).",
-    "what is a doubly linked list": "A linked list where each node has pointers to both the next and the previous node.",
-    "what is bfs": "Breadth-First Search is a graph traversal algorithm that explores neighbors before going deeper.",
-
-    // MERN & Web Dev (31-50)
-    "what is mern": "MERN stands for MongoDB, Express, React, and Node.js—a full-stack JavaScript framework.",
-    "what is react": "A JavaScript library for building user interfaces, especially single-page applications.",
-    "what is virtual dom": "A lightweight copy of the Real DOM that React uses to optimize UI updates.",
-    "what is nodejs": "A JavaScript runtime built on Chrome's V8 engine that allows running JS on the server.",
-    "express js": "A minimal and flexible Node.js web application framework for building APIs.",
-    "mongodb": "A NoSQL, document-oriented database that stores data in JSON-like formats.",
-    "what is a hook": "Hooks like useState and useEffect allow you to use state and lifecycle features in functional components.",
-    "what is state in react": "An object that holds data that may change over the lifetime of a component.",
-    "props in react": "Short for properties, used to pass data from a parent component to a child component.",
-    "what is middleware": "Functions that have access to the request and response objects to perform tasks before reaching the route.",
-    "restful api": "An architectural style that uses HTTP requests (GET, POST, PUT, DELETE) to manage data.",
-    "jwt": "JSON Web Token is used for securely transmitting information between parties as a JSON object.",
-    "cors": "Cross-Origin Resource Sharing is a security feature that allows/restricts resources on a web page to be requested from another domain.",
-    "what is npm": "Node Package Manager, the default package manager for Node.js.",
-    "package json": "A file that contains metadata about the project and its dependencies.",
-    "what is git": "A version control system to track changes in source code during development.",
-    "useEffect hook": "A hook used for handling side effects like data fetching or DOM updates in functional components.",
-    "redux": "A predictable state container for JavaScript apps, used for global state management.",
-    "sql vs nosql": "SQL is relational and structured; NoSQL is non-relational and flexible like MongoDB.",
-    "html vs css": "HTML provides the structure of a webpage, while CSS provides the styling and layout."
+            // --- MERN & WEB DEV (36-50) ---
+            "mern": "MERN stands for MongoDB (DB), Express (Backend), React (Frontend), and Node.js (Runtime).",
+            "react": "A JS library for building fast and interactive User Interfaces using components.",
+            "virtual dom": "A lightweight copy of the real DOM that React uses for efficient UI updates.",
+            "node": "Node.js is a JavaScript runtime built on Chrome's V8 engine for server-side coding.",
+            "express": "A minimal web framework for Node.js used to build robust APIs.",
+            "mongodb": "A NoSQL database that stores data in JSON-like flexible documents.",
+            "hooks": "Hooks (useState, useEffect) let you use state in functional components.",
+            "state": "An object that holds dynamic data within a React component.",
+            "props": "Properties used to pass data from a parent component to a child.",
+            "middleware": "Functions that run between receiving a request and sending a response in Express.",
+            "rest api": "An architecture using HTTP methods (GET, POST, PUT, DELETE) to handle data.",
+            "jwt": "JSON Web Token is used for secure authentication and data sharing.",
+            "cors": "Cross-Origin Resource Sharing allows your backend to talk to a different frontend domain.",
+            "npm": "Node Package Manager, the tool used to install and manage JS libraries.",
+            "git": "A version control system to track changes in your code and collaborate.",
         };
 
-        // 3. Match karne ka logic
         const normalizedText = text.toLowerCase().trim();
-        const botResponse = botResponses[normalizedText] || "Ye sawal badhiya hai! Main abhi iska jawab seekh raha hoon. Kuch aur poocho?";
+        let botResponse = null;
 
-        // 4. Response bhej do
-        return res.status(200).json({
-            userMessage: user.text,
-            botMessage: botResponse
-        });
+        // SMART KEYWORD MATCHING
+        for (let key in botResponses) {
+            if (normalizedText.includes(key)) {
+                botResponse = botResponses[key];
+                break; 
+            }
+        }
+
+        if (!botResponse) {
+            botResponse = "Ye sawal badhiya hai! Main abhi iska jawab seekh raha hoon. MERN ya DSA prep ke baare mein kuch aur poochiye!";
+        }
+
+        return res.status(200).json({ botMessage: botResponse });
 
     } catch (error) {
         console.log("Error:", error);
-        return res.status(500).json({ error: "Internal Server Error" });
+        return res.status(500).json({ error: "Server Error" });
     }
 };
-  
-
-     
-
-

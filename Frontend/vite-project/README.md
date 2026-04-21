@@ -1,8 +1,25 @@
-# React + Vite
+# 🤖 Botspoof - AI Interview Assistant
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Botspoof** is a full-stack MERN application designed to help students and job seekers prepare for technical interviews. It provides instant answers to 50+ common questions across HR, Data Structures & Algorithms (DSA), and Web Development.
 
-Currently, two official plugins are available:
+## 🚀 Features
+- **Smart Chat Interface:** Clean and responsive UI built with React and Tailwind CSS.
+- **Smart Keyword Matching:** Logic-based bot responses that identify keywords in user queries.
+- **Database Persistence:** Every user message is stored in **MongoDB Atlas** for tracking.
+- **50+ Pre-defined Q&A:** Covers HR basics, MERN Stack, and core DSA concepts.
+- **Fast & Lightweight:** Built using Vite for an optimized development experience.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🛠️ Tech Stack
+- **Frontend:** React.js, Tailwind CSS, Axios, React Icons
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB Atlas (NoSQL)
+- **Environment:** Vite
+
+## 📸 Screenshots
+*(Add your screenshots here later)*
+
+## ⚙️ Installation & Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/your-username/botspoof.git](https://github.com/your-username/botspoof.git)
