@@ -68,7 +68,7 @@ export const Message = async (req, res) => {
         const normalizedText = text.toLowerCase().trim();
         let botResponse = null;
 
-        // SMART KEYWORD MATCHING
+        
         for (let key in botResponses) {
             if (normalizedText.includes(key)) {
                 botResponse = botResponses[key];
